@@ -1,0 +1,813 @@
+{
+  "info": {
+    "_postman_id": "348a3684-a938-418e-bc4e-74feed9ddd7c",
+    "name": "AA01 APLICACIONES",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57563832",
+    "_collection_link": "https://go.postman.co/collection/57563832-348a3684-a938-418e-bc4e-74feed9ddd7c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "perfiles_usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"usuarioId\": \"usuario-prueba-001\",\r\n  \"nombreCompleto\": \"Usuario de Prueba\",\r\n  \"telefono\": \"0999999999\",\r\n  \"ciudad\": \"Quito\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/interno/perfiles",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "interno",
+            "perfiles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "registrar clientee",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"nombreCompleto\": \"FERNANDO ANDERSON \",\r\n  \"correo\": \"Ffernandolin2345@gmail.com\",\r\n  \"password\": \"PruebaAA01#2026\",\r\n  \"confirmarPassword\": \"PruebaAA01#2026\",\r\n  \"telefono\": \"0991234567\",\r\n  \"ciudad\": \"Quito\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5101/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5101",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "iniciar sesion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"Ffernandolin2345@gmail.com\",\r\n  \"password\": \"PruebaAA01#2026\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "prueba de jwt",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ol3}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "actualizar perfil",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0li6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombreCompleto\": \"cliente actualizado\",\r\n  \"telefono\": \"0987654321\",\r\n  \"ciudad\": \"Guayaquil\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "admin",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"David.montoyaa@eexample.com\",\r\n  \"password\": \"PruebaSegura#2026\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar usuarios - solo admin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0a35}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7101/api/admin/usuarios",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "admin",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cambiar rol",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_12dp}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"rol\": \"Administrador\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/admin/usuarios/35ba6079-c02a-4fac-a47c-df77906f0dc1/rol",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "admin",
+            "usuarios",
+            "35ba6079-c02a-4fac-a47c-df77906f0dc1",
+            "rol"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Desactivar usuario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0a35}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"activo\": true\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/admin/usuarios/3864635b-d0c3-4ca7-bf91-4119f57a4b38/estado",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "admin",
+            "usuarios",
+            "3864635b-d0c3-4ca7-bf91-4119f57a4b38",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar correo-prueba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Service-Key",
+            "value": "{{api_key_interna}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"usuarioId\": null,\r\n  \"destinatario\": \"fernandolin2345@gmail.com\",\r\n  \"asunto\": \"NOTIFICACIÓN BANCO PICHINCHA\",\r\n  \"mensaje\": \"Iniciaste Sesion correctamente\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7022/api/notificaciones/interno/enviar",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7022",
+          "path": [
+            "api",
+            "notificaciones",
+            "interno",
+            "enviar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Solicitar recuperacion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"dmontoyav0@gmail.com\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/solicitar-recuperacion",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "solicitar-recuperacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Solicitar recuperacion sin correo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"dmontoyav0@gmail.com\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/solicitar-recuperacion",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "solicitar-recuperacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "consultar perfil google",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_162m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Acceso administrativo con Cliente",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02g7}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7101/api/admin/usuarios",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "admin",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar contraseña",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02g7}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"passwordActual\": \"PruebaSegura#2027\",\r\n  \"nuevaPassword\": \"NuevaAA01#2028\",\r\n  \"confirmarPassword\": \"NuevaAA01#2028\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/cambiar-password",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "cambiar-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar contraseña incorrecta",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0n3m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"passwordActual\": \"INCORRECTA\",\r\n  \"nuevaPassword\": \"NuevaAA01#2028\",\r\n  \"confirmarPassword\": \"NuevaAA01#2028\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/cambiar-password",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "cambiar-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"oya@eexample.com\",\r\n  \"password\": \"ContrasenaIncorrecta#2028\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login correcto",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"oya@eexample.com\",\r\n  \"password\": \"PruebaSegura#2026\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar perfil sin token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar perfil con JWT falso",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "abc.def.ghi",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar perfil con JWT vencido",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0n3m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7242/api/usuarios/me",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7242",
+          "path": [
+            "api",
+            "usuarios",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Simular timeout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"correo\": \"TU_CORREO_REGISTRADO@gmail.com\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7022/api/notificaciones/interno/enviar",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7022",
+          "path": [
+            "api",
+            "notificaciones",
+            "interno",
+            "enviar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recuperación con token inválido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"mateomorenosebastian@gmail.com\",\r\n  \"token\": \"token_invalido_prueba\",\r\n  \"nuevaPassword\": \"NuevaAA01#2030\",\r\n  \"confirmarPassword\": \"NuevaAA01#2030\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7101/api/auth/restablecer",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7101",
+          "path": [
+            "api",
+            "auth",
+            "restablecer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "google callback",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0aw5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dc8",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1bpi",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_12dp",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0li6",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0a35",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ol3",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02g7",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_162m",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0n3m",
+      "secret": true
+    }
+  ]
+}
