@@ -100,7 +100,6 @@ Los valores concretos de User Secrets y credenciales no se distribuyen. Cada eje
 
 Se ejecutaron manualmente casos de registro, login, JWT, roles, perfil, Google, recuperacion y fallos de servicio. Consultar [estado de las 16 pruebas](docs/estado_pruebas.md), donde se distinguen resultados confirmados, parciales y pendientes.
 
-La prueba de latencia mayor al timeout de `HttpClient` **no quedo demostrada** en las pruebas registradas; no se presenta como superada. El caso requiere reproducir una espera mayor al timeout y registrar cancelacion y resultado HTTP coherente.
 
 ## 9. Documentacion
 
